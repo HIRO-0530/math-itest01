@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>正四面体ABCDと内接球の断面図（BM底面）</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --circle-fill: rgba(59, 130, 246, 0.14);
+      --circle-stroke: #2563eb;
+      --tri-fill: rgba(241, 245, 249, 0.65);
+      --tri-stroke: #0f172a;
+      --aux-h: #dc2626;
+      --aux-m: #059669;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      padding: 24px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.25rem;
+    }
+
+    .subtitle {
+      margin: 0 0 16px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      background: #f1f5f9;
+      border-radius: 10px;
+      font-size: 0.88rem;
+    }
+
+    .controls label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .svg-wrap {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .label-main {
+      font-size: 18px;
+      font-weight: 700;
+      fill: #0f172a;
+    }
+
+    .label-sub {
+      font-size: 14px;
+      font-weight: 600;
+      fill: #334155;
+    }
+
+    .label-math {
+      font-size: 13px;
+      fill: #475569;
+    }
+
+    .label-note {
+      font-size: 12.5px;
+      font-weight: 600;
+      fill: #b45309;
+    }
+
+    .specs {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      font-size: 0.86rem;
+    }
+
+    .spec-item {
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .spec-item strong {
+      display: block;
+      margin-bottom: 2px;
+      color: #0f172a;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>正四面体ABCDと内接球の断面図（平面ABM）</h1>
+    <p class="subtitle">辺BMを水平な底面にした2D断面図（正四面体の1辺の長さ = a）</p>
+
+    <div class="controls">
+      <label>
+        <input type="checkbox" id="toggle-height" checked />
+        高さ AG₂（垂線）を表示
+      </label>
+      <label>
+        <input type="checkbox" id="toggle-median" checked />
+        中線 MN（ABとの距離）を表示
+      </label>
+      <label>
+        <input type="checkbox" id="toggle-radius" checked />
+        半径 OG₁・OG₂ を表示
+      </label>
+    </div>
+
+    <div class="svg-wrap">
+      <svg viewBox="0 0 640 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BMを底面とした断面ABMと内接球の断面円">
+        <!--
+          数学座標（1辺 a = 1, スケール 440px, 原点 B=(110, 440)）:
+          B  = (110.00, 440.00)
+          M  = (491.05, 440.00)  [BM = √3/2]
+          A  = (364.03,  80.74)  [AB = 1, AM = √3/2]
+          G2 = (364.03, 440.00)  [BMを 2:1 に内分, AG2 ⊥ BM]
+          O  = (364.03, 350.19)  [内接球の中心, r = √6/12 = 89.81px]
+          G1 = (448.71, 320.25)  [AMを 2:1 に内分, OG1 ⊥ AM]
+          N  = (237.02, 260.37)  [ABの中点, MN ⊥ AB, OはMNの中点]
+        -->
+
+        <!-- 三角形ABM本体 -->
+        <polygon
+          points="110,440 491.05,440 364.03,80.74"
+          fill="var(--tri-fill)"
+          stroke="var(--tri-stroke)"
+          stroke-width="2.5"
+          stroke-linejoin="round"
+        />
+
+        <!-- 内接球の断面（大円） -->
+        <circle
+          cx="364.03"
+          cy="350.19"
+          r="89.81"
+          fill="var(--circle-fill)"
+          stroke="var(--circle-stroke)"
+          stroke-width="2.5"
+        />
+
+        <!-- 補助線：高さ AG2 -->
+        <g id="layer-height">
+          <line
+            x1="364.03" y1="80.74"
+            x2="364.03" y2="440"
+            stroke="var(--aux-h)"
+            stroke-width="1.6"
+            stroke-dasharray="6 4"
+          />
+          <!-- G2 の直角マーク -->
+          <polyline
+            points="364.03,426 378.03,426 378.03,440"
+            fill="none"
+            stroke="var(--aux-h)"
+            stroke-width="1.5"
+          />
+          <text x="372" y="210" class="label-math" fill="#dc2626">高さ h = (√6 / 3)a</text>
+          <text x="372" y="228" class="label-math" fill="#dc2626">（AO : OG₂ = 3 : 1）</text>
+        </g>
+
+        <!-- 補助線：中線 MN -->
+        <g id="layer-median">
+          <line
+            x1="491.05" y1="440"
+            x2="237.02" y2="260.37"
+            stroke="var(--aux-m)"
+            stroke-width="1.6"
+            stroke-dasharray="5 4"
+          />
+          <!-- N の直角マーク -->
+          <polyline
+            points="246.82,267.30 253.75,257.50 243.95,250.57"
+            fill="none"
+            stroke="var(--aux-m)"
+            stroke-width="1.5"
+          />
+          <!-- 点N -->
+          <circle cx="237.02" cy="260.37" r="4" fill="#059669" />
+          <text x="214" y="254" class="label-sub" fill="#059669">N</text>
+
+          <!-- すき間の注釈 -->
+          <line x1="258" y1="275" x2="290" y2="298" stroke="#d97706" stroke-width="2.5" />
+          <text x="115" y="218" class="label-note">辺ABには接しない</text>
+          <text x="115" y="234" class="label-math" fill="#b45309">（ON = (√2/4)a &gt; r）</text>
+          <line x1="226" y1="234" x2="270" y2="282" stroke="#d97706" stroke-width="1.2" stroke-dasharray="3 2" />
+        </g>
+
+        <!-- 補助線：半径 OG1・OG2 -->
+        <g id="layer-radius">
+          <!-- OG1 -->
+          <line
+            x1="364.03" y1="350.19"
+            x2="448.71" y2="320.25"
+            stroke="var(--accent)"
+            stroke-width="2"
+          />
+          <!-- G1 の直角マーク -->
+          <polyline
+            points="437.40,324.25 433.40,312.94 444.71,308.94"
+            fill="none"
+            stroke="var(--accent)"
+            stroke-width="1.5"
+          />
+          <!-- OG2 -->
+          <line
+            x1="364.03" y1="350.19"
+            x2="364.03" y2="440"
+            stroke="var(--accent)"
+            stroke-width="2"
+          />
+          <text x="404" y="328" class="label-sub" fill="#2563eb">r</text>
+          <text x="346" y="402" class="label-sub" fill="#2563eb">r</text>
+        </g>
+
+        <!-- 重要な点（頂点・中心・接点） -->
+        <circle cx="364.03" cy="80.74" r="4.5" fill="#0f172a" />
+        <circle cx="110" cy="440" r="4.5" fill="#0f172a" />
+        <circle cx="491.05" cy="440" r="4.5" fill="#0f172a" />
+
+        <circle cx="364.03" cy="350.19" r="4.5" fill="#2563eb" />
+        <circle cx="448.71" cy="320.25" r="4.5" fill="#2563eb" />
+        <circle cx="364.03" cy="440" r="4.5" fill="#2563eb" />
+
+        <!-- 頂点・点のラベル -->
+        <text x="358" y="65" class="label-main">A</text>
+        <text x="86" y="447" class="label-main">B</text>
+        <text x="502" y="447" class="label-main">M</text>
+
+        <text x="344" y="346" class="label-sub" fill="#1d4ed8">O</text>
+        <text x="460" y="324" class="label-sub" fill="#1d4ed8">G₁（接点）</text>
+        <text x="346" y="464" class="label-sub" fill="#1d4ed8">G₂（接点）</text>
+
+        <!-- 辺の長さ・比のラベル -->
+        <text x="194" y="298" class="label-math" transform="rotate(-54.7 194 298)">AB = a</text>
+        <text x="445" y="210" class="label-math" transform="rotate(70.5 445 210)">AM = (√3 / 2)a</text>
+        <text x="215" y="464" class="label-math">BG₂ : G₂M = 2 : 1</text>
+        <text x="260" y="492" class="label-math">底面 BM = (√3 / 2)a</text>
+      </svg>
+    </div>
+
+    <div class="specs">
+      <div class="spec-item">
+        <strong>底面 BM・辺 AM</strong>
+        BM = AM = (√3 / 2)a、AB = a
+      </div>
+      <div class="spec-item">
+        <strong>内接球の半径 r</strong>
+        r = (√6 / 12)a（高さ h の 1/4）
+      </div>
+      <div class="spec-item">
+        <strong>接点の位置</strong>
+        G₁（AM上）、G₂（BM上）はそれぞれ 2 : 1 の内分点
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const bindToggle = (checkboxId, layerId) => {
+      const cb = document.getElementById(checkboxId);
+      const layer = document.getElementById(layerId);
+      cb.addEventListener("change", () => {
+        layer.classList.toggle("hidden", !cb.checked);
+      });
+    };
+
+    bindToggle("toggle-height", "layer-height");
+    bindToggle("toggle-median", "layer-median");
+    bindToggle("toggle-radius", "layer-radius");
+  </script>
+</body>
+</html>
